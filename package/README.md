@@ -2,8 +2,8 @@
 
 A [Meta](https://developers.facebook.com/docs/graph-api/webhooks) channel plugin
 family for [aux4/bot](https://hub.aux4.io/r/public/packages/aux4/bot) — WhatsApp
-Cloud API first, with Messenger and Instagram sharing the same webhook
-transport (verify handshake + signature) as later additions to this package.
+Cloud API and Messenger share the same webhook
+transport (verify handshake + signature) for inbound deliveries.
 
 aux4/bot owns the generic webhook lifecycle (verify → dedupe → enqueue → ack →
 work → reply) and the brain ("answer the question"); this package is the
@@ -210,3 +210,7 @@ Apache-2.0
 
 
 WhatsApp message events include optional `sender: { displayName }`, matched by the message sender's `wa_id` in the same webhook change. A profile name is user-controlled, not verified identity. Missing contacts leave the field absent.
+
+## Messenger
+
+Set channel to messenger and supply pageId, appSecret and a Page access token in token. The Messenger adapter verifies signed Meta webhooks, filters events by Page and recipient, ignores echoes and delivery notices, then replies to the sender's Page-scoped ID. It supports text messages and splits replies into chunks of 2,000 characters. The Cloud bot configuration screen can register the Page subscription and bind the credentials.

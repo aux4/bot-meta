@@ -22,7 +22,16 @@
             "profile:bot:whatsapp"
           ],
           "help": {
-            "text": "The 'whatsapp' channel plugin — WhatsApp Cloud API (Graph API) transport for aux4/bot"
+            "text": "The 'whatsapp' channel plugin \u2014 WhatsApp Cloud API (Graph API) transport for aux4/bot"
+          }
+        },
+        {
+          "name": "messenger",
+          "execute": [
+            "profile:bot:messenger"
+          ],
+          "help": {
+            "text": "Messenger Page adapter for aux4/bot"
           }
         }
       ]
@@ -138,6 +147,77 @@
                 "default": "[]"
               }
             ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "bot:messenger",
+      "commands": [
+        {
+          "name": "verify",
+          "private": true,
+          "noHooks": true,
+          "execute": [
+            "stdin:node ${packageDir}/lib/bot-meta.mjs whatsapp-verify"
+          ],
+          "help": {
+            "text": "Messenger verify hook for aux4/bot"
+          }
+        },
+        {
+          "name": "ingest-parse",
+          "private": true,
+          "noHooks": true,
+          "execute": [
+            "stdin:node ${packageDir}/lib/bot-meta.mjs messenger-ingest-parse"
+          ],
+          "help": {
+            "text": "Messenger ingest-parse hook for aux4/bot"
+          }
+        },
+        {
+          "name": "send",
+          "private": true,
+          "noHooks": true,
+          "execute": [
+            "stdin:node ${packageDir}/lib/bot-meta.mjs messenger-send"
+          ],
+          "help": {
+            "text": "Messenger send hook for aux4/bot"
+          }
+        },
+        {
+          "name": "format",
+          "private": true,
+          "noHooks": true,
+          "execute": [
+            "stdin:node ${packageDir}/lib/bot-meta.mjs messenger-format"
+          ],
+          "help": {
+            "text": "Messenger format hook for aux4/bot"
+          }
+        },
+        {
+          "name": "typing",
+          "private": true,
+          "noHooks": true,
+          "execute": [
+            "stdin:node ${packageDir}/lib/bot-meta.mjs messenger-typing"
+          ],
+          "help": {
+            "text": "Messenger typing hook for aux4/bot"
+          }
+        },
+        {
+          "name": "download",
+          "private": true,
+          "noHooks": true,
+          "execute": [
+            "stdin:node ${packageDir}/lib/bot-meta.mjs messenger-download"
+          ],
+          "help": {
+            "text": "Messenger download hook for aux4/bot"
           }
         }
       ]

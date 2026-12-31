@@ -1,9 +1,19 @@
+import { messenger } from "./lib/messenger.js";
+import { readStdin, reply } from "./lib/stdin.js";
 import * as whatsapp from "./lib/whatsapp.js";
 
 (async () => {
   const [action, ...args] = process.argv.slice(2);
 
   try {
+    if (action?.startsWith("messenger-")) {
+      try {
+        return reply(await messenger(action.slice("messenger-".length), JSON.parse(await readStdin())));
+      } catch {
+        process.stderr.write("Messenger operation failed\n");
+        process.exit(1);
+      }
+    }
     switch (action) {
       case "whatsapp-verify":
         await whatsapp.verify();
