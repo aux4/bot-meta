@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "properties": {},
+  "cloud": {
+    "botProviders": [
+      {
+        "channel": "whatsapp",
+        "title": "WhatsApp",
+        "color": "#108456",
+        "helpUrl": "https://developers.facebook.com/apps/",
+        "helpLabel": "Meta app settings",
+        "modes": [
+          {
+            "action": "connect",
+            "label": "Connect WhatsApp",
+            "submit": "Connect bot",
+            "description": "Use a dedicated Meta app with WhatsApp messaging permissions."
+          }
+        ],
+        "fields": [
+          {
+            "key": "name",
+            "label": "Bot name",
+            "kind": "text",
+            "maxLength": 64
+          },
+          {
+            "key": "appId",
+            "label": "Meta app ID",
+            "kind": "text"
+          },
+          {
+            "key": "appSecret",
+            "label": "App secret",
+            "kind": "password"
+          },
+          {
+            "key": "businessId",
+            "label": "WhatsApp Business Account ID",
+            "kind": "text"
+          },
+          {
+            "key": "accountId",
+            "label": "Phone number ID",
+            "kind": "text"
+          },
+          {
+            "key": "token",
+            "label": "WhatsApp access token",
+            "kind": "password"
+          },
+          {
+            "key": "replace",
+            "label": "Allow Cloud to replace this app’s messaging callback. This can interrupt existing integrations.",
+            "kind": "toggle"
+          }
+        ],
+        "webhook": {
+          "name": "whatsapp",
+          "preset": "meta",
+          "command": "cloud-bot whatsapp",
+          "payloadFormat": "envelope",
+          "async": true
+        }
+      },
+      {
+        "channel": "messenger",
+        "title": "Messenger",
+        "color": "#2167d6",
+        "helpUrl": "https://developers.facebook.com/apps/",
+        "helpLabel": "Meta app settings",
+        "modes": [
+          {
+            "action": "connect",
+            "label": "Connect Messenger",
+            "submit": "Connect bot",
+            "description": "Use a dedicated Meta app with Messenger messaging permissions."
+          }
+        ],
+        "fields": [
+          {
+            "key": "name",
+            "label": "Bot name",
+            "kind": "text",
+            "maxLength": 64
+          },
+          {
+            "key": "appId",
+            "label": "Meta app ID",
+            "kind": "text"
+          },
+          {
+            "key": "appSecret",
+            "label": "App secret",
+            "kind": "password"
+          },
+          {
+            "key": "accountId",
+            "label": "Facebook Page ID",
+            "kind": "text"
+          },
+          {
+            "key": "token",
+            "label": "Page access token",
+            "kind": "password"
+          },
+          {
+            "key": "replace",
+            "label": "Allow Cloud to replace this app’s messaging callback. This can interrupt existing integrations.",
+            "kind": "toggle"
+          }
+        ],
+        "webhook": {
+          "name": "messenger",
+          "preset": "meta",
+          "command": "cloud-bot messenger",
+          "payloadFormat": "envelope",
+          "async": true
+        }
+      }
+    ]
+  }
+}

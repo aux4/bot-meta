@@ -36,3 +36,29 @@ test("post split replies to the correct Page and sender", async () => {
   assert.deepEqual(parts, [2000, 1]);
   await assert.rejects(messenger("send", { bot, chatId: "bad", text: "hey" }));
 });
+
+test("Meta publishes independent WhatsApp and Messenger forms", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const {
+    cloud: { botProviders },
+  } = JSON.parse(await readFile(new URL("./package/config.spec.yaml", import.meta.url), "utf8"));
+  assert.deepEqual(
+    botProviders.map((p) => p.channel),
+    ["whatsapp", "messenger"],
+  );
+  for (const p of botProviders) {
+    const fields = Object.fromEntries(p.fields.map((field) => [field.key, field]));
+    assert.equal(fields.token.kind, "password");
+    assert.equal(fields.appSecret.kind, "password");
+    assert.equal(Boolean(fields.businessId), p.channel === "whatsapp");
+    assert.equal(fields.accountId.label, p.channel === "whatsapp" ? "Phone number ID" : "Facebook Page ID");
+    assert(!fields.agent && !fields.configurationToken);
+    assert.deepEqual(p.webhook, {
+      name: p.channel,
+      command: "cloud-bot " + p.channel,
+      preset: "meta",
+      async: true,
+      payloadFormat: "envelope",
+    });
+  }
+});

@@ -214,3 +214,7 @@ WhatsApp message events include optional `sender: { displayName }`, matched by t
 ## Messenger
 
 Set channel to messenger and supply pageId, appSecret and a Page access token in token. The Messenger adapter verifies signed Meta webhooks, filters events by Page and recipient, ignores echoes and delivery notices, then replies to the sender's Page-scoped ID. It supports text messages and splits replies into chunks of 2,000 characters. The Cloud bot configuration screen can register the Page subscription and bind the credentials.
+
+## Cloud configuration
+
+The package defines separate WhatsApp and Messenger forms in config.spec.yaml. WhatsApp asks for a business account and phone number. Messenger asks for a Page. Each form declares only its own credentials, confirmation and signed webhook. The shared bot screen supplies the agent selector.
