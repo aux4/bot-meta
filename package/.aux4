@@ -1,7 +1,7 @@
 {
   "scope": "aux4",
   "name": "bot-meta",
-  "version": "0.1.27",
+  "version": "0.1.28",
   "description": "Meta (WhatsApp, Messenger, Instagram) channel plugin for aux4/bot",
   "dependencies": [
     "aux4/bot@>=0.2.5"
@@ -22,7 +22,7 @@
             "profile:bot:whatsapp"
           ],
           "help": {
-            "text": "The 'whatsapp' channel plugin \u2014 WhatsApp Cloud API (Graph API) transport for aux4/bot"
+            "text": "The 'whatsapp' channel plugin — WhatsApp Cloud API (Graph API) transport for aux4/bot"
           }
         },
         {
