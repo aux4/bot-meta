@@ -218,3 +218,11 @@ Set channel to messenger and supply pageId, appSecret and a Page access token in
 ## Cloud configuration
 
 The package defines separate WhatsApp and Messenger forms in config.spec.yaml. WhatsApp asks for a business account and phone number. Messenger asks for a Page. Each form declares only its own credentials, confirmation and signed webhook. The shared bot screen supplies the agent selector.
+
+### Files, profiles and reactions
+
+Use aux4/bot 0.2.17 or newer. Set includeContext to forward message IDs, quoted-message IDs and captions. Messenger looks up a name when the Page token permits it. WhatsApp uses the matching contact. The worker supplies a scoped participant ID when no profile is available.
+
+Enable allowFileReplies for generated UTF-8 documents. WhatsApp uploads text/plain media and quotes the inbound message. Messenger uploads filedata using the Page Send API. Messenger downloads signed CDN attachments without sending the Page token. Use a private tmpDir per delivery.
+
+Enable allowReactions for message reactions. Subscribe the Messenger Page to message_reactions and WhatsApp to messages. Supported shared reactions include like, love, laugh, wow, sad and angry. Use a first-line [react:like] or [unreact:like] in a synchronous reply.

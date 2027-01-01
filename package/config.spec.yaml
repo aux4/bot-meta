@@ -50,6 +50,12 @@
             "kind": "password"
           },
           {
+            "key": "reactions",
+            "label": "Send and receive reactions",
+            "kind": "toggle",
+            "optional": true
+          },
+          {
             "key": "replace",
             "label": "Allow Cloud to replace this app’s messaging callback. This can interrupt existing integrations.",
             "kind": "toggle"
@@ -103,6 +109,12 @@
             "key": "token",
             "label": "Page access token",
             "kind": "password"
+          },
+          {
+            "key": "reactions",
+            "label": "Send and receive reactions",
+            "kind": "toggle",
+            "optional": true
           },
           {
             "key": "replace",
